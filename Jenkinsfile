@@ -1,10 +1,10 @@
+
 pipeline {
     agent any
 
     tools {
         jdk 'JDK17'
         maven 'Maven3'
-
     }
 
     stages {
@@ -17,32 +17,37 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat 'mvnw.cmd -B -DskipTests clean package'
+                sh './mvnw -B -DskipTests clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                bat 'mvnw.cmd -B test'
+                sh './mvnw -B test'
             }
         }
 
         stage('Package') {
             steps {
-                bat 'mvnw.cmd -B -DskipTests package'
+                sh './mvnw -B -DskipTests package'
             }
         }
     }
 
     post {
         always {
-            junit 'target/surefire-reports/*.xml'
+            junit(
+                testResults: '**/target/surefire-reports/*.xml',
+                allowEmptyResults: true
+            )
         }
+
         success {
-            echo 'Pipeline CI terminé avec succès (build + test + package).'
+            echo 'Pipeline CI terminée avec succès.'
         }
+
         failure {
-            echo 'Pipeline CI en échec. Vérifier les logs et les rapports Surefire.'
+            echo 'Pipeline CI en échec. Vérifier les logs.'
         }
     }
 }
