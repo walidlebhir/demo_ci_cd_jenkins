@@ -17,19 +17,19 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh './mvnw -B -DskipTests clean compile'
+                sh 'mvn -B -DskipTests clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                sh './mvnw -B test'
+                sh 'mvn -B test'
             }
         }
 
         stage('Package') {
             steps {
-                sh './mvnw -B -DskipTests package'
+                sh 'mvn -B -DskipTests package'
             }
         }
     }
